@@ -1,12 +1,13 @@
 param(
     [string]$RepoName = "smart-shop",
-    [switch]$Public
+    [switch]$Public,
+    [switch]$OpenRender
 )
 
 $ErrorActionPreference = "Continue"
 Set-Location -Path $PSScriptRoot
 
-Write-Host "=== Smart Shop -> GitHub (One-Click Deploy) ===" -ForegroundColor Cyan
+Write-Host "=== Smart Shop -> GitHub + Render (One-Click Auto-Deploy) ===" -ForegroundColor Cyan
 
 # 1. Verify git
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
@@ -99,6 +100,7 @@ if ($status) {
 }
 
 # 7. Create GitHub repo or push to existing remote
+$createdNow = $false
 $originUrl = git remote get-url origin 2>$null
 if (-not $originUrl) {
     $owner = $ghUser.login
@@ -112,19 +114,44 @@ if (-not $originUrl) {
         $visibility = if ($Public) { "--public" } else { "--private" }
         Write-Host "Creating GitHub repository $fullRepo ($($visibility.TrimStart('-'))) and pushing..." -ForegroundColor Cyan
         gh repo create $RepoName $visibility --source=. --remote=origin --push
+        $createdNow = $true
     }
 } else {
     Write-Host "Pushing to $originUrl ..." -ForegroundColor Cyan
     git push -u origin main
 }
 
-if ($LASTEXITCODE -eq 0) {
-    $finalUrl = (git remote get-url origin) -replace '\.git$', ''
-    Write-Host ""
-    Write-Host "SUCCESS! Your project is now on GitHub:" -ForegroundColor Green
-    Write-Host "  $finalUrl" -ForegroundColor White
-    Start-Process $finalUrl
-} else {
+if ($LASTEXITCODE -ne 0) {
     Write-Host "Push failed. Please check the output above." -ForegroundColor Red
     exit 1
+}
+
+$finalUrl = (git remote get-url origin) -replace '\.git$', ''
+$renderBlueprintUrl = "https://render.com/deploy?repo=$finalUrl"
+
+# 8. Optional direct Render Deploy Hook trigger (if .render_deploy_hook exists)
+$hookFile = Join-Path $PSScriptRoot ".render_deploy_hook"
+if (Test-Path $hookFile) {
+    $hookUrl = (Get-Content $hookFile -Raw).Trim()
+    if ($hookUrl -match '^https://api\.render\.com/deploy/') {
+        Write-Host "Triggering Render Deploy Hook..." -ForegroundColor Cyan
+        try {
+            Invoke-RestMethod -Uri $hookUrl -Method Post | Out-Null
+            Write-Host "Render deploy triggered via Deploy Hook!" -ForegroundColor Green
+        } catch {
+            Write-Host "Warning: Render Deploy Hook call failed: $_" -ForegroundColor Yellow
+        }
+    }
+}
+
+Write-Host ""
+Write-Host "SUCCESS! Pushed to GitHub (Render Auto-Deploy triggers automatically on main):" -ForegroundColor Green
+Write-Host "  GitHub Repo       : $finalUrl" -ForegroundColor White
+Write-Host "  1-Click Render    : $renderBlueprintUrl" -ForegroundColor White
+Write-Host "  Render Dashboard  : https://dashboard.render.com" -ForegroundColor Gray
+
+if ($createdNow -or $OpenRender) {
+    Start-Process $renderBlueprintUrl
+} else {
+    Start-Process "https://dashboard.render.com"
 }

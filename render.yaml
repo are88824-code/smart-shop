@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: smart-shop
+    runtime: python
+    plan: free
+    branch: main
+    autoDeploy: true
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    healthCheckPath: /
