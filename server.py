@@ -13,7 +13,8 @@ DB=Path(os.environ.get('SMART_SHOP_DB',str(ROOT/'data'/'shop.sqlite3')))
 PUBLIC=ROOT/'public'
 PHOTO_DIR=DB.parent/'photos'
 REFERENCE_DIR=DB.parent/'reference_photos'
-PORT=int(os.environ.get('SMART_SHOP_PORT','8000'))
+PORT=int(os.environ.get('PORT',os.environ.get('SMART_SHOP_PORT','8000')))
+HOST=os.environ.get('SMART_SHOP_HOST','0.0.0.0' if ('PORT' in os.environ or 'RENDER' in os.environ) else '127.0.0.1')
 DEMO_PASSWORD='Demo12345!'
 LEGACY_CATEGORIES=['อิเล็กทรอนิกส์','แฟชั่น','บ้านและไลฟ์สไตล์','งาน DIY','กีฬาและเดินทาง','ของใช้ทั่วไป']
 CATEGORIES=['ของสะสมและอนิเมะ', 'แฟชั่นญี่ปุ่น', 'บิวตี้และดูแลตัวเอง', 'เครื่องเขียน', 'บ้านและไลฟ์สไตล์', 'อิเล็กทรอนิกส์', 'ขนมและชา']
@@ -205,7 +206,7 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_response(200); self.send_header('Content-Type',mime); self.send_header('Content-Length',str(len(raw))); self.send_header('X-Content-Type-Options','nosniff'); self.send_header('Referrer-Policy','no-referrer'); self.send_header('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://upload.wikimedia.org; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"); self.send_header('Cache-Control','no-cache'); self.end_headers(); self.wfile.write(raw); return
             if method!='GET':
                 need(self.headers.get('X-Smart-Shop')=='1','คำขอไม่ถูกต้อง',403)
-                origin=self.headers.get('Origin'); allowed={f'http://{self.headers.get("Host", "")}' }; need(not origin or origin in allowed,'ไม่อนุญาตคำขอข้ามเว็บไซต์',403)
+                origin=self.headers.get('Origin'); host=self.headers.get("Host", ""); allowed={f'http://{host}',f'https://{host}'}; need(not origin or origin in allowed,'ไม่อนุญาตคำขอข้ามเว็บไซต์',403)
             with conn() as c:
                 u=self.user(c); d=self.body() if method!='GET' else {}; data,cookie=self.route(c,u,method,path,d)
             self.respond(data,cookie=cookie)
@@ -284,9 +285,9 @@ class Handler(BaseHTTPRequestHandler):
         raise ApiError('ไม่พบเส้นทาง API',404)
 
 def main():
-    init(); server=ThreadingHTTPServer(('127.0.0.1',PORT),Handler); url=f'http://127.0.0.1:{PORT}'
+    init(); server=ThreadingHTTPServer((HOST,PORT),Handler); url=f'http://{"127.0.0.1" if HOST=="0.0.0.0" else HOST}:{PORT}'
     print('\nแกสั่งฉันส่ง — LOCAL DEMO ONLY\n'+url+'\nกด Ctrl+C เพื่อปิดระบบ\n',flush=True)
-    if '--no-browser' not in __import__('sys').argv: threading.Timer(0.8,lambda:webbrowser.open(url)).start()
+    if '--no-browser' not in __import__('sys').argv and 'PORT' not in os.environ and 'RENDER' not in os.environ: threading.Timer(0.8,lambda:webbrowser.open(url)).start()
     try: server.serve_forever()
     except KeyboardInterrupt: print('\nปิดระบบแล้ว')
     finally: server.server_close()
