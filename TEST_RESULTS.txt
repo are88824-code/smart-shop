@@ -1,0 +1,23 @@
+แกสั่งฉันส่ง V1.3 — JAPAN POP verification
+
+Backend: PASS 9/9 (test_system.py, isolated database, real local HTTP via Python)
+01 Japanese demo catalog (12), valid JPY, login and role access
+02 Atomic stock, server-side THB, JPY order-item snapshot, split orders, COD rule
+03 Ownership, payment duplicate protection, shipping, completion
+04 Cancellation restores stock
+05 Return and simulated refund
+06 Supplier link request, quote, acceptance, full preorder tracking
+07 Seller registration/approval, valid and invalid JPY, edits, cross-shop isolation
+08 COD flow
+09 Logout
+
+Migration: PASS V1.2 -> V1.3 (test_migration.py with original V1.2 zip)
+Users, historical orders, original IDs and stock, custom edits, old demo archival, 12 new products, idempotency, foreign keys.
+
+Frontend: PASS JavaScript syntax; Node VM UI logic (mock API); Chromium offline preview of shipped HTML/CSS/JS with fixture data from fresh DB and mock API. Desktop and 390px mobile, no horizontal document overflow. Dual price cards/detail/cart, category collections, manual currency calculator, seller editor. No desktop JS runtime errors in these flows.
+
+BLOCKED: actual Chromium navigation to localhost in test environment (ERR_BLOCKED_BY_ADMINISTRATOR). No full browser-to-live-backend E2E test performed. Screenshots are offline renders with fixture data.
+
+No live exchange rates, no supplier API, no real payment/shipping or production deployment. All products/prices/illustrations are examples. No database included in release ZIP.
+
+V1.4: Backend integration 9/9 PASS; Python/JS syntax and mocked UI logic PASS. Reference image URLs configured; live image downloads and live browser loading not verified (network unavailable).

@@ -1,0 +1,86 @@
+{
+  "ฟิกเกอร์แมวกวัก Maneki Neko": {
+    "key": "figure",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Maneki-Neko_Lucky-Cat.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Maneki-Neko_Lucky-Cat.jpg",
+    "title": "Maneki-Neko Lucky-Cat.jpg",
+    "author": "Gizlog"
+  },
+  "กระเป๋าผ้า Canvas Tokyo": {
+    "key": "bag",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Totebag.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Totebag.jpg",
+    "title": "Totebag.jpg",
+    "author": "Duphyc"
+  },
+  "สมุดโน้ตญี่ปุ่น A5": {
+    "key": "notebook",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Campus%28Notebook%29_Series_2026-05.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Campus%28Notebook%29_Series_2026-05.jpg",
+    "title": "Campus(Notebook) Series 2026-05.jpg",
+    "author": "Wikimedia Commons contributor"
+  },
+  "ชุดชาเขียวมัทฉะ 30 g": {
+    "key": "matcha",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Matcha_powder.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Matcha_powder.jpg",
+    "title": "Matcha powder.jpg",
+    "author": "Pinnaclematcha"
+  },
+  "ชุดปากกาเจล 6 สี": {
+    "key": "pens",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Pilot_pens.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Pilot_pens.jpg",
+    "title": "Pilot pens.jpg",
+    "author": "Peter Lindberg"
+  },
+  "กล่องสุ่ม Mini Collectible": {
+    "key": "toy",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Gachapon.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Gachapon.jpg",
+    "title": "Gachapon.jpg",
+    "author": "Charles Nguyen"
+  },
+  "แก้วเซรามิกสไตล์ญี่ปุ่น": {
+    "key": "ceramic",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Ceramic_mug.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ceramic_mug.jpg",
+    "title": "Ceramic mug.jpg",
+    "author": "NNU-11-Zaclee"
+  },
+  "เซ็ตสกินแคร์ Sakura": {
+    "key": "skincare",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/45/Royalcos-products.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Royalcos-products.jpg",
+    "title": "Royalcos-products.jpg",
+    "author": "SK2"
+  },
+  "ขนมเซมเบ้รวมรส": {
+    "key": "snack",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Senbei-japanse-mix.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Senbei-japanse-mix.jpg",
+    "title": "Senbei-japanse-mix.jpg",
+    "author": "Edoderoo"
+  },
+  "นาฬิกาดิจิทัล Japan Style": {
+    "key": "watch",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Casio_F-91W.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Casio_F-91W.jpg",
+    "title": "Casio F-91W.jpg",
+    "author": "NotFromUtrecht"
+  },
+  "กล้องดิจิทัล Retro Mini": {
+    "key": "camera",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Fujifilm_FinePix_S1000fd_front_2.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Fujifilm_FinePix_S1000fd_front_2.jpg",
+    "title": "Fujifilm FinePix S1000fd front 2.jpg",
+    "author": "Patentechose"
+  },
+  "ถุงเท้าลายซากุระ": {
+    "key": "socks",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Japanese_tabi_socks%2C_black.jpeg",
+    "source": "https://commons.wikimedia.org/wiki/File:Japanese_tabi_socks%2C_black.jpeg",
+    "title": "Japanese tabi socks, black.jpeg",
+    "author": "Tobias Wolter"
+  }
+}
